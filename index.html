@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Pesca de Extreme Demons</title>
+<title>Pesque Extreme Demons</title>
 <meta name="description" content="Jogo de pesca 3D: pesque os Extreme Demons da Demon List numa ilha com dia e noite, clima, loja de varas e coleção.">
-<meta name="theme-color" content="#05070f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Pesca Demons">
-<meta property="og:title" content="Pesca de Extreme Demons"><meta property="og:description" content="Jogo de pesca 3D com os Extreme Demons da Demon List."><meta property="og:type" content="website">
+<meta name="theme-color" content="#05070f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Pesque Demons">
+<meta property="og:title" content="Pesque Extreme Demons"><meta property="og:description" content="Jogo de pesca 3D com os Extreme Demons da Demon List."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎣</text></svg>">
 <style>
 :root{--bg:rgba(12,13,24,.8);--ln:rgba(255,255,255,.1);--ac:#8b6cff;--gold:#ffc857}
@@ -65,6 +65,23 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
 #play{margin-top:4px;padding:14px 44px;font-size:18px;border-radius:16px;border:2px solid var(--ac);background:#241c4a;color:#fff;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 0 30px #8b6cff55}#play:disabled{opacity:.5;cursor:default}
 #start small{margin-top:18px;opacity:.45;font-size:11px;max-width:480px}
 @media(max-width:520px){#start .ctl{grid-template-columns:1fr}}
+#logo{height:1.25em;vertical-align:-.28em;margin-right:.35em}
+#start h1{margin:0 0 22px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+#ctlb{margin-top:12px;padding:10px 34px;font-size:15px;border-radius:14px;border:1px solid var(--ln);background:#15162a;color:#e9e9f5;cursor:pointer;font-family:inherit}#ctlb:hover{border-color:var(--ac)}
+#ctrls{z-index:31;background:radial-gradient(circle at 50% 30%,#1c1740,#05070f)}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px;text-align:left;font-size:13px;line-height:1.55}
+.ctl div{background:#15162a;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+@media(max-width:520px){.ctl{grid-template-columns:1fr}}
+.cpn>*{flex:none}
+.cg{grid-auto-rows:max-content;align-content:start}
+.cpn>.cg,.cpn>div[style*="overflow-y"]{flex:1 1 0;min-height:0}
+.m .ov{padding:0}
+.m .cpn{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:0;padding:8px calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+.m .cpn h2{font-size:17px}.m #colx{padding:5px 14px!important}
+.m .pb{margin-top:6px;height:6px}.m .chips{padding:4px 0 6px}.m .chip{padding:5px 10px}
+.m .cg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.m .cn{font-size:11px;padding:4px 6px;min-height:30px}
+.m .pn:not(.cpn){max-height:calc(100dvh - 12px);padding:14px}
 </style></head><body>
 <div id="hl" class="ui hc"><span class="pill" id="kc">🔑 0</span><span class="pill" id="clk">☀️ 08:00</span></div>
 <div id="hr" class="ui hc"><button id="fsb" class="pill" aria-label="Tela cheia" title="Tela cheia (F)"></button><button id="invb" class="pill">🎒 Inventário</button><button id="colb" class="pill">📖 Coleção <span id="cnt"></span></button></div>
@@ -74,9 +91,10 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
 <div id="hint" class="ui"></div><div id="joy" class="ui"><div id="knob"></div></div>
 <button id="act" class="ui">LANÇAR</button>
 <noscript><div style="position:fixed;inset:0;z-index:99;background:#05070f;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px">Ative o JavaScript para jogar.</div></noscript>
-<div id="start" class="ov" style="display:flex"><h1>🎣 Pesca de Extreme Demons</h1><p>Pesque os Extreme Demons da Demon List numa ilha 3D com dia, noite e clima.</p>
-<div class="ctl"><div><b>💻 Computador</b><br>WASD: andar (Shift corre)<br>Arrastar o mouse: olhar<br>Espaço / E: ação<br>Segurar mouse ou Espaço: minigame<br>I: inventário · F: tela cheia</div><div><b>📱 Celular</b><br>Joystick: andar<br>Arrastar a tela à direita: olhar<br>Botão grande: ação<br>Segurar a tela: minigame<br>Botão ⤢ no canto: tela cheia</div></div>
-<button id="play" disabled>Carregando…</button><small>Projeto de fã, sem afiliação com a RobTop Games, o Pointercrate ou a Demon List. Níveis e miniaturas pertencem aos seus criadores.</small></div>
+<div id="start" class="ov" style="display:flex"><h1><img id="logo" src="https://i.imgur.com/FkRJ4CJ.png" alt="" onerror="this.style.display='none'">Pesque Extreme Demons</h1>
+<button id="play" disabled>Carregando…</button><button id="ctlb">Controles</button>
+<small>Projeto de fã, sem afiliação com a RobTop Games, o Pointercrate ou a Demon List. Níveis e miniaturas pertencem aos seus criadores.</small></div>
+<div id="ctrls" class="ov"><div class="pn"><h2>Controles</h2><div class="ctl"><div><b>💻 Computador</b><br>WASD / setas: andar (Shift corre)<br>Arrastar o mouse: olhar<br>Espaço / E: ação (lançar, fisgar, loja)<br>Segurar mouse ou Espaço: minigame<br>I: inventário · F: tela cheia · Esc: fechar menus</div><div><b>📱 Celular</b><br>Joystick: andar<br>Arrastar a tela à direita: olhar<br>Botão grande: ação (lançar, fisgar, loja)<br>Segurar a tela: minigame<br>Botão no canto: tela cheia</div></div><button id="ctlx" class="bt">← Voltar</button></div></div>
 <div id="card" class="ov"></div><div id="shop" class="ov"></div><div id="inv" class="ov"></div><div id="sell" class="ov"></div>
 <div id="col" class="ov"></div><div id="fl"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -111,7 +129,7 @@ function snd(f,d=.12,ty='sine',v=.07,f2){try{const a=A();if(!a)return;const o=a.
 function thunder(d){try{const a=A();if(!a)return;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),n=a.currentTime;s.buffer=NB;f.type='lowpass';f.frequency.setValueAtTime(900,n);f.frequency.exponentialRampToValueAtTime(60,n+3);const v=.9*cl(1.2-d/220,.15,1);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.08);g.gain.exponentialRampToValueAtTime(.001,n+3.2);s.connect(f);f.connect(g);g.connect(a.destination);s.start(n);s.stop(n+3.3)}catch(e){}}
 
 // ===== Cena =====
-let rd;try{rd=new THREE.WebGLRenderer({antialias:!MOB})}catch(e){FAIL('Seu navegador ou dispositivo não suporta WebGL.');throw e}rd.setPixelRatio(Math.min(devicePixelRatio,MOB?1.5:2));rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(rd.domElement);
+let rd;try{rd=new THREE.WebGLRenderer({antialias:!MOB})}catch(e){FAIL('Seu navegador ou dispositivo não suporta WebGL.');throw e}let PXR=Math.min(devicePixelRatio,MOB?1.5:2),fpsAcc=0,fpsN=0,shOff=0;rd.setPixelRatio(PXR);rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(rd.domElement);
 const sc=new THREE.Scene();sc.fog=new THREE.Fog(0xc8d6e4,80,300);
 const cam=new THREE.PerspectiveCamera(70,1,.05,700);cam.rotation.order='YXZ';sc.add(cam);
 const hemi=new THREE.HemisphereLight(0xffffff,0x33485a,.8),sun=new THREE.DirectionalLight(0xffffff,1),moon=new THREE.DirectionalLight(0x8fa8ff,0);sc.add(hemi,sun,moon,sun.target);
@@ -134,8 +152,10 @@ function tick(dt){tod=(tod+dt/300)%1;const a=tod*6.2832,e=-Math.cos(a),d=new V3(
  cmat.color.copy(hv).lerp(WH,.5);clouds.forEach(c=>{c.position.x+=dt*1.5;if(c.position.x>320)c.position.x=-320});
  lamp.intensity=lamp2.intensity=cl(.5-e*3)*1.6;const m=Math.floor(tod*1440);if(m!==lastMin){lastMin=m;$('clk').textContent=(e>.05?'☀️ ':e>-.15?'🌅 ':'🌙 ')+String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}wxApply(e,dt);return e}
 // água
-const wg=new THREE.PlaneGeometry(520,520,90,90);wg.rotateX(-Math.PI/2);const wp=wg.attributes.position,bxz=Array.from(wp.array);
-sc.add(new THREE.Mesh(wg,new THREE.MeshPhongMaterial({color:0x3a7f9c,specular:0x9fb4c8,shininess:90,transparent:true,opacity:.93,flatShading:true})));
+const wg=new THREE.PlaneGeometry(520,520,90,90);wg.rotateX(-Math.PI/2);const uWT={value:0};
+const wm=new THREE.MeshPhongMaterial({color:0x3a7f9c,specular:0x9fb4c8,shininess:90,transparent:true,opacity:.93,flatShading:true});
+wm.onBeforeCompile=s=>{s.uniforms.uT=uWT;s.vertexShader=s.vertexShader.replace('#include <common>','uniform float uT;\n#include <common>').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+=sin(position.x*.15+uT)*.12+cos(position.z*.12+uT*1.3)*.1;')};
+sc.add(new THREE.Mesh(wg,wm));
 const wv=(x,z,t)=>Math.sin(x*.15+t)*.12+Math.cos(z*.12+t*1.3)*.1;
 // ===== Neve, texturas e materiais =====
 const uSnow={value:0};
@@ -149,7 +169,7 @@ const grainT=tex(g=>{g.fillStyle='#fff';g.fillRect(0,0,64,64);nz(g,500,v=>`rgba(
 const M=(c,t)=>SN(new THREE.MeshLambertMaterial({color:c,map:t||null})),PM=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o));
 const mk=(g,c,x,y,z,p)=>{const m=new THREE.Mesh(g,c.isMaterial?c:M(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;(p||sc).add(m);return m};
 const bx3=(w,h,d,c,x,y,z,p)=>mk(new THREE.BoxGeometry(w,h,d),c,x,y,z,p);
-const obs=[],anim=[],SITES=[];
+const obs=[],anim=[],SITES=[],_w=new V3();
 // ===== Ilha enorme, orgânica, com lagos =====
 const IR=62,sr=a=>IR*(1+.13*Math.sin(3*a+1)+.08*Math.sin(5*a+2)+.05*Math.sin(9*a+4)),LK=[[-16,24,11],[30,-20,9],[-34,-32,12]];
 const lake=(x,z)=>LK.reduce((s,l)=>s+Math.exp(-((x-l[0])**2+(z-l[1])**2)/(l[2]*l[2])),0);
@@ -181,7 +201,7 @@ scatter(40,.8,9,(x,z,h)=>{iMs.put(x,h+.1,z,.07,.25,.07);iMc.put(x,h+.25,z,.2,.12
 scatter(10,.9,9,(x,z,h)=>iTr.put(x,h+.3,z,.3,3,.3,rnd(0,6),0,Math.PI/2));
 for(let p=0;p<9;p++){const cx=rnd(-45,45),cz=rnd(-45,45),h0=hAt(cx,cz);if(h0>.9&&far(cx,cz))for(let i=0;i<60;i++){const x=cx+rnd(-6,6),z=cz+rnd(-6,6),h=hAt(x,z);if(h>.7)iFl[(i+p)%4].put(x,h+.22,z,.13,.13,.13)}}
 LK.forEach(l=>{for(let i=0;i<30;i++){const a=rnd(0,6.28),r=l[2]*rnd(.6,.95),x=l[0]+Math.cos(a)*r,z=l[1]+Math.sin(a)*r,h=hAt(x,z);if(h>-.5&&h<.5)iRd.put(x,h+.8,z,.03,1.6,.03,0,rnd(-.1,.1),rnd(-.1,.1))}});
-[iTr,iTw,iPn[0],iPn[1],iOk[0],iOk[1],iBi,iPf,iRk,iBu,iGr,iMc,iMs,iRd,...iFl].forEach(o=>o.instanceMatrix.needsUpdate=true);
+[iTr,iTw,iPn[0],iPn[1],iOk[0],iOk[1],iBi,iPf,iRk,iBu,iGr,iMc,iMs,iRd,...iFl].forEach(o=>o.instanceMatrix.needsUpdate=true);[iBu,iGr,iMc,iMs,iRd,...iFl].forEach(o=>o.castShadow=false);
 // montes de neve (crescem com a neve)
 const mnd=new THREE.InstancedMesh(gSp,new THREE.MeshLambertMaterial({color:0xf2f6ff}),220),mXZ=[],mT=[],mSz=[];mnd.frustumCulled=false;mnd.receiveShadow=true;sc.add(mnd);
 for(let i=0;i<5000&&mXZ.length<220;i++){const a=rnd(0,6.283),r=Math.sqrt(Math.random())*IR*1.05,x=Math.cos(a)*r,z=Math.sin(a)*r,h=hAt(x,z);if(h>.45&&far(x,z)){mXZ.push([x,h,z]);mT.push(rnd(.25,.9));mSz.push(rnd(.7,2.2))}}
@@ -206,7 +226,7 @@ function npc(k){const g=new THREE.Group(),F=k==='fish',b=(w,h,d,c,x,y,z,p)=>{con
  if(F){const f=new THREE.Group();f.position.set(0,-.95,.12);al.add(f);const fb=new THREE.Mesh(gSp,M(0x6fa3c4));fb.scale.set(.1,.32,.08);f.add(fb);const tl=new THREE.Mesh(new THREE.ConeGeometry(1,1,3),M(0x4a7ea4));tl.scale.set(.12,.2,.03);tl.position.y=-.38;f.add(tl)}
  else{const r=new THREE.Mesh(new THREE.CylinderGeometry(.02,.03,1.9,6),M(0xc2475a));r.position.set(0,.35,.14);r.rotation.z=.12;al.add(r)}
  g.userData={hd,ar};return g}
-function look(n,ry,dt){const p=n.userData,w=n.getWorldPosition(new V3()),d=Math.hypot(pos.x-w.x,pos.z-w.z);let a=Math.atan2(pos.x-w.x,pos.z-w.z)-ry;a=Math.atan2(Math.sin(a),Math.cos(a));const k=Math.min(1,dt*6);
+function look(n,ry,dt){const p=n.userData,w=n.getWorldPosition(_w),d=Math.hypot(pos.x-w.x,pos.z-w.z);let a=Math.atan2(pos.x-w.x,pos.z-w.z)-ry;a=Math.atan2(Math.sin(a),Math.cos(a));const k=Math.min(1,dt*6);
  p.hd.rotation.y+=((d<10?cl(a,-1.1,1.1):0)-p.hd.rotation.y)*k;p.ar.rotation.z+=((d<6?2.5+Math.sin(T*7)*.35:0)-p.ar.rotation.z)*k;n.position.y=.2+Math.sin(T*2+n.id)*.015}
 // ===== Cabana do pescador (loja de varas + peixaria) =====
 const shopB=G(BX,BZ,Math.atan2(-BX,-BZ)),wd=M(0xc2a070,woodT),wd2=M(0x8a6a44,woodT),rf=M(0x56627a,roofT);
@@ -221,7 +241,7 @@ bx3(2.2,.1,.5,wd2,-3.8,1.6,-2.7,shopB);bx3(.9,.7,.9,wd2,4.4,.55,-2.3,shopB).rota
 for(let i=0;i<3;i++){const m=mk(gSp,M(0x6fa3c4),3+i*.7,2.2,2.5,shopB);m.scale.set(.1,.32,.08)}
 [[-5.3,2.7,3.6],[5.3,2.7,3.6]].forEach(p=>{const l=mk(gSp,new THREE.MeshBasicMaterial({color:0xffd27a}),p[0],p[1],p[2],shopB);l.scale.setScalar(.14)});
 lamp.position.set(0,2.9,4.2);shopB.add(lamp);lamp2.position.set(0,2.8,-.5);shopB.add(lamp2);
-sign('🎣 LOJA DE VARAS',2.9,.6,shopB,-3.25,2.95,3.2);sign('🐟 PEIXARIA',2.9,.6,shopB,3.25,2.95,3.2);
+sign('🎣 LOJA DE VARAS',2.9,.6,shopB,-3.25,3.5,4.0);sign('🐟 PEIXARIA',2.9,.6,shopB,3.25,3.5,4.0);[-4.6,-1.9,1.9,4.6].forEach(x=>bx3(.07,1.1,.07,wd2,x,2.95,4.0,shopB));
 const n1=npc('rod');n1.position.set(-3.25,.2,2.2);shopB.add(n1);const n2=npc('fish');n2.position.set(3.25,.2,2.2);shopB.add(n2);
 {const pts=[];for(let x=-5.4;x<=5.4;x+=1.7){pts.push([x,3.1],[x,-3.1])}for(let z=-1.5;z<=1.6;z+=1.5)pts.push([-5.4,z],[5.4,z]);addO(shopB,pts,1.1)}
 const SPs=shopB.localToWorld(new V3(-3.25,0,5.6)),SPh=shopB.localToWorld(new V3(3.25,0,5.6)),near=p=>Math.hypot(pos.x-p.x,pos.z-p.z)<3.6;
@@ -283,7 +303,7 @@ let spr=null;
 
 // ===== Estado =====
 const pos=new V3(0,hAt(0,0),0);let st='idle',att=60,biteT=0,biteW=0,nextB=0,fish=null,ct=0,dip=0,sa=0,res=null,gained=0,ui=0,night=0;
-const from=new V3(),tgt=new V3();let yaw=0,pit=0,ty=0,tp=0,T=0,jx=0,jy=0,wb=0;const R={};
+const eAtt=$('att'),eBlk=$('blk'),eFi=$('fi'),ePgi=$('pgi'),eTrk=$('trk');const from=new V3(),tgt=new V3();let yaw=0,pit=0,ty=0,tp=0,T=0,jx=0,jy=0,wb=0;const R={};
 const act=$('act'),LAB={idle:'LANÇAR',cast:'...',wait:'RECOLHER',bite:'FISGAR!',reel:'SEGURAR',catch:'...',result:'...'};let lab='';
 function setSt(s){st=s;if(touch)$('joy').style.visibility=s==='reel'?'hidden':'visible';lab=LAB[s];act.textContent=lab;act.classList.toggle('go',s==='bite');$('attw').style.display=s==='wait'?'block':'none';$('bar').style.display=s==='reel'?'block':'none';if(s==='idle'){bob.visible=line.visible=shd.visible=false;clrB()}}
 let mt=0;function toast(t,s=2.4){const m=$('msg');m.textContent=t;m.classList.add('on');mt=s}
@@ -303,13 +323,13 @@ let bw,bx,bv,fx,fvel,fv,ft,fs,prog,gain,loss,tg2=.5,grace=0;
 function startReel(){holds.clear();const d=(L.length+1-fish.pos)/L.length,r=rod();bw=(.26-.13*d)*r.blk;bx=0;bv=0;fx=.5;fvel=0;ft=0;fv=(.3+.8*d)*r.fs;fs=d;prog=.25;grace=1;jk=1;gain=1/(4+7*d);loss=.12+.1*d;clrB();shd.visible=false;
  $('blk').style.width=bw*100+'%';$('blk').style.left='0%';$('fi').style.left='50%';$('pgi').style.width='25%';$('fi').style.cssText+=`;left:50%;background-image:url('${fish.thumb}'),linear-gradient(135deg,${RAR(fish.pos).c},#101820);border-color:${RAR(fish.pos).c}`;setSt('reel');snd(300,.25,'square',.05,600);toast(`#${fish.pos} ${fish.name} — prepare-se!`,2.5)}
 const holds=new Set();addEventListener('pointerdown',e=>holds.add(e.pointerId));['pointerup','pointercancel'].forEach(n=>addEventListener(n,e=>holds.delete(e.pointerId)));
-function reelUpd(dt){const h=holds.size>0||R.Space;$('trk').style.borderColor=grace>0?'#ffc857':'';
+function reelUpd(dt){const h=holds.size>0||R.Space;{const c=grace>0?'#ffc857':'';if(c!==eTrk._c){eTrk._c=c;eTrk.style.borderColor=c}}
  if(grace>0){grace-=dt;return}
  bv+=((h?.8:-.8)-bv)*Math.min(1,dt*7);bx+=bv*dt;if(bx<0||bx>1-bw){bx=cl(bx,0,1-bw);bv*=.2}
  ft-=dt;if(ft<=0){ft=rnd(.7,1.7)*(1.5-fs);tg2=rnd(.08,.92)}
  const dx=tg2-fx,want=Math.sign(dx)*Math.min(fv,Math.abs(dx)*2.5);fvel+=(want-fvel)*Math.min(1,dt*4);fx=cl(fx+fvel*dt,.04,.96);
  const on=Math.abs(fx-(bx+bw/2))<=bw/2+.015;prog+=(on?gain:-loss)*dt;
- $('blk').style.left=bx*100+'%';$('blk').style.background=on?'linear-gradient(#4cf0c8cc,#2a9a8acc)':'#4cf0c822';$('fi').style.left=fx*100+'%';$('pgi').style.width=cl(prog)*100+'%';
+ eBlk.style.left=bx*100+'%';if(on!==eBlk._o){eBlk._o=on;eBlk.style.background=on?'linear-gradient(#4cf0c8cc,#2a9a8acc)':'#4cf0c822'}eFi.style.left=fx*100+'%';ePgi.style.width=cl(prog)*100+'%';
  if(prog>=1)win();else if(prog<=0){toast('O demon escapou... 💨');snd(300,.4,'sawtooth',.05,80);setSt('idle')}}
 function win(){res=fish;const first=!S.C[fish.pos];S.C[fish.pos]=(S.C[fish.pos]||0)+1;S.inv[fish.pos]=(S.inv[fish.pos]||0)+1;gained=first?Math.round(val(fish.pos)*.5):0;S.keys+=gained;res.first=first;save();cnt();
  const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');g.fillStyle=RAR(fish.pos).c;g.fillRect(0,0,256,128);g.fillStyle='#000a';g.fillRect(6,6,244,116);g.fillStyle='#fff';g.font='bold 30px sans-serif';g.textAlign='center';g.fillText('#'+fish.pos,128,48);g.font='bold 22px sans-serif';g.fillText(fish.name.slice(0,18),128,88);
@@ -341,7 +361,7 @@ $('col').onclick=e=>{const t=e.target.closest('[data-f],[data-p],[data-back],#co
 $('colb').onclick=()=>{if(!busy())openCol()};
 
 // ===== Clima (o jogo não avisa nada) =====
-const wx={type:'clear',t:0,dur:0,rI:0,dk:0,sI:0,sn:0,roll:900,lt:8,fl:0,boltT:0},NR=1800,NS=1500,rp=new Float32Array(NR*6),sp2=new Float32Array(NS*3),rbase=[],sbase=[],_g=new THREE.Color();
+let lastFl='0';const wx={type:'clear',t:0,dur:0,rI:0,dk:0,sI:0,sn:0,roll:900,lt:8,fl:0,boltT:0},NR=MOB?900:1800,NS=MOB?700:1500,rp=new Float32Array(NR*6),sp2=new Float32Array(NS*3),rbase=[],sbase=[],_g=new THREE.Color();
 for(let i=0;i<NR;i++)rbase.push([rnd(-24,24),rnd(-8,20),rnd(-24,24)]);for(let i=0;i<NS;i++)sbase.push([rnd(-24,24),rnd(-8,20),rnd(-24,24)]);
 const rainG2=new THREE.BufferGeometry();rainG2.setAttribute('position',new THREE.BufferAttribute(rp,3));const rainL=new THREE.LineSegments(rainG2,new THREE.LineBasicMaterial({color:0xaec4dc,transparent:true,opacity:0,fog:false,depthWrite:false}));rainL.frustumCulled=false;rainL.visible=false;sc.add(rainL);
 const snowG=new THREE.BufferGeometry();snowG.setAttribute('position',new THREE.BufferAttribute(sp2,3));const snowP=new THREE.Points(snowG,new THREE.PointsMaterial({color:0xffffff,size:3,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));snowP.frustumCulled=false;snowP.visible=false;sc.add(snowP);
@@ -357,16 +377,16 @@ function wxApply(e,dt){
  const tn=wx.type==='snow'?ss(.05,.6,kk)*(1-ss(.72,.97,kk)):0;wx.sn+=(tn-wx.sn)*Math.min(1,dt*.8);if(wx.sn<.003&&tn===0)wx.sn=0;uSnow.value=wx.sn;updMounds();
  const g=_g.setRGB(.5,.55,.6).multiplyScalar(cl(e*1.5+.45,.1,1)),d=wx.dk*.85,tp=skyM.uniforms.top.value,hr=skyM.uniforms.hor.value;tp.lerp(g,d);hr.lerp(g,d);
  if(wx.type==='storm'){wx.lt-=dt;if(wx.lt<=0){wx.lt=rnd(5,14);strike()}}
- wx.fl*=Math.exp(-dt*5);wx.boltT-=dt;bolt.visible=wx.boltT>0&&Math.sin(T*70)>-.3;$('fl').style.opacity=wx.fl*.4;
+ wx.fl*=Math.exp(-dt*5);wx.boltT-=dt;bolt.visible=wx.boltT>0&&Math.sin(T*70)>-.3;{const v=(wx.fl*.4).toFixed(2);if(v!==lastFl){lastFl=v;$('fl').style.opacity=v}}
  if(wx.fl>.01){tp.lerp(WH,wx.fl*.5);hr.lerp(WH,wx.fl*.5)}
  sc.fog.color.copy(hr);sc.fog.near=80-wx.dk*55;sc.fog.far=300-wx.dk*160;
- sun.intensity*=1-wx.dk*.7;hemi.intensity=hemi.intensity*(1-wx.dk*.2)+wx.fl*1.3;cmat.opacity=.8+wx.dk*.2;cmat.color.lerp(g,wx.dk*.8);
+ sun.intensity*=1-wx.dk*.7;rd.shadowMap.autoUpdate=sun.intensity>.03;hemi.intensity=hemi.intensity*(1-wx.dk*.2)+wx.fl*1.3;cmat.opacity=.8+wx.dk*.2;cmat.color.lerp(g,wx.dk*.8);
  const cp=cam.position;
- if(wx.rI>.02){rainL.visible=true;rainL.material.opacity=.4*cl(wx.rI);rainL.position.copy(cp);const s=38*dt,wd=wx.type==='storm'?4:1.5;for(let i=0;i<NR;i++){const b=rbase[i];b[1]-=s;if(b[1]<-8)b[1]+=28;rp.set([b[0],b[1],b[2],b[0]+wd*.03,b[1]+.9,b[2]],i*6)}rainG2.attributes.position.needsUpdate=true;rainG2.setDrawRange(0,Math.floor(NR*2*cl(wx.rI)))}else rainL.visible=false;
+ if(wx.rI>.02){rainL.visible=true;rainL.material.opacity=.4*cl(wx.rI);rainL.position.copy(cp);const s=38*dt,wd=wx.type==='storm'?4:1.5;for(let i=0;i<NR;i++){const b=rbase[i];b[1]-=s;if(b[1]<-8)b[1]+=28;const o=i*6;rp[o]=b[0];rp[o+1]=b[1];rp[o+2]=b[2];rp[o+3]=b[0]+wd*.03;rp[o+4]=b[1]+.9;rp[o+5]=b[2]}rainG2.attributes.position.needsUpdate=true;rainG2.setDrawRange(0,Math.floor(NR*2*cl(wx.rI)))}else rainL.visible=false;
  if(wx.sI>.02){snowP.visible=true;snowP.material.opacity=.9*cl(wx.sI);snowP.position.copy(cp);for(let i=0;i<NS;i++){const b=sbase[i];b[1]-=2.2*dt;b[0]+=Math.sin(T*.7+i)*.5*dt;if(b[1]<-8)b[1]+=28;sp2[i*3]=b[0];sp2[i*3+1]=b[1];sp2[i*3+2]=b[2]}snowG.attributes.position.needsUpdate=true}else snowP.visible=false;
  if(aRain){aRain.gain.value=.11*cl(wx.rI);aWind.gain.value=.14*cl(wx.rI-.9,0,.6)+.05*wx.sI+.025*cl(wx.rI)}}
 // ===== Entrada =====
-let touch=MOB;function setTouch(){touch=true;$('joy').style.display='';$('hint').textContent=''}
+let touch=MOB;if(MOB)document.body.classList.add('m');function setTouch(){touch=true;document.body.classList.add('m');$('joy').style.display='';$('hint').textContent=''}
 if(!touch){$('joy').style.display='none';$('hint').textContent='WASD: andar (Shift corre) · arrastar o mouse: olhar · Espaço/E: ação · I: inventário · segurar mouse/Espaço: minigame'}
 const joy=$('joy');let jid=null;
 const jm=e=>{const r=joy.getBoundingClientRect();let x=e.clientX-r.left-62,y=e.clientY-r.top-62;const l=Math.hypot(x,y);if(l>50){x*=50/l;y*=50/l}$('knob').style.transform=`translate(${x}px,${y}px)`;jx=x/50;jy=-y/50};
@@ -380,9 +400,10 @@ cv.onpointerup=cv.onpointercancel=e=>delete drag[e.pointerId];
 // ===== Loop =====
 function resize(){rd.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',resize);resize();
 let last=performance.now();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+function downQ(){if(PXR>.8){PXR=Math.max(.75,PXR-.25);rd.setPixelRatio(PXR);resize()}else if(!shOff){shOff=1;sun.castShadow=false}}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;fpsAcc+=dt;if(++fpsN>=90){if(T>4&&fpsAcc/fpsN>.03&&!ui)downQ();fpsAcc=0;fpsN=0}
  const e=tick(dt);night=e<0?1:0;
- for(let i=0;i<wp.count;i++)wp.setY(i,wv(bxz[i*3],bxz[i*3+2],T));wp.needsUpdate=true;
+ uWT.value=T;
  if(mt>0){mt-=dt;if(mt<=0)$('msg').classList.remove('on')}
  const k=1-Math.exp(-16*dt);yaw+=(ty-yaw)*k;pit+=(tp-pit)*k;
  let mv=0;
@@ -399,7 +420,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  else if(st==='wait'||st==='bite'){rt=.3;dip=Math.max(0,dip-dt*1.2);bob.position.set(tgt.x,.12+wv(tgt.x,tgt.z,T)+Math.sin(T*2)*.03-dip*.25,tgt.z);
   if(st==='wait'){att-=3*R2.ad*dt;biteT-=dt;nextB-=dt;
    if(nextB<=0){spawnB();if(Math.random()<.3)spawnB();nextB=rnd(2.6,4.4)}
-   $('att').style.width=Math.max(0,att)+'%';$('att').style.opacity=att<30?.6+Math.sin(T*12)*.4:1;
+   eAtt.style.width=Math.max(0,att)+'%';eAtt.style.opacity=att<30?.6+Math.sin(T*12)*.4:1;
    if(att<=0){toast('Os peixes perderam o interesse... 😴');setSt('idle')}
    else if(biteT<7){shd.visible=true;sa+=dt*1.6;const r=.7+biteT*.6;shd.position.set(tgt.x+Math.cos(sa)*r,.06,tgt.z+Math.sin(sa)*r);shd.rotation.y=-(sa+Math.PI/2)}
    if(biteT<=0){shd.visible=false;clrB();biteW=1.7;ripple(tgt,1.6);setSt('bite');snd(660,.3,'square',.06,990);toast('❗ PEIXE! Aperte FISGAR!',1.7)}}
@@ -408,7 +429,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  else if(st==='catch'){sag=.1;rt=.9;ct+=dt/1.2;const t=Math.min(ct,1),f=fwd(),en=cam.position.clone().addScaledVector(f,1.5);en.y-=.2;spr.position.lerpVectors(tgt,en,t);spr.position.y+=Math.sin(t*Math.PI)*3;bob.visible=false;if(ct>=1){sc.remove(spr);spr=null;showCard()}}
  animRod(rt,dt);
  cam.position.set(pos.x,pos.y+1.7+Math.sin(wb)*.045*mv,pos.z);cam.rotation.set(pit,yaw+Math.PI,Math.sin(wb*.5)*.012*mv,'YXZ');
- const tf=st==='reel'?62:70;cam.fov+=(tf-cam.fov)*Math.min(1,dt*5);cam.updateProjectionMatrix();
+ const tf=st==='reel'?62:70;if(Math.abs(tf-cam.fov)>.01){cam.fov+=(tf-cam.fov)*Math.min(1,dt*5);cam.updateProjectionMatrix()}
  if(line.visible){cam.updateMatrixWorld(true);const a=tip.getWorldPosition(new V3()),b=bob.position,p=lg.attributes.position;for(let i=0;i<16;i++){const t=i/15;p.setXYZ(i,a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t-Math.sin(t*Math.PI)*sag,a.z+(b.z-a.z)*t)}p.needsUpdate=true}
  for(let i=rips.length-1;i>=0;i--){const m=rips[i];m.userData.t+=dt;const q=m.userData.t/1.3;m.scale.setScalar(1+q*3*m.userData.s);m.material.opacity=.8*(1-q);if(q>=1){sc.remove(m);rips.splice(i,1)}}
  rd.render(sc,cam)}
@@ -426,6 +447,6 @@ addEventListener('blur',()=>{holds.clear();Object.keys(R).forEach(k=>R[k]=0)});
 let wl=null;const getWL=async()=>{try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume();if(!document.hidden)getWL();last=performance.now()});
 // tela inicial
-const pl=$('play');pl.disabled=false;pl.textContent='▶ Jogar';ov('start',1);
+const pl=$('play');pl.disabled=false;pl.textContent='▶ Jogar';ov('start',1);$('ctlb').onclick=()=>{$('start').style.display='none';$('ctrls').style.display='flex'};$('ctlx').onclick=()=>{$('ctrls').style.display='none';$('start').style.display='flex'};
 pl.onclick=()=>{ov('start',0);A();getWL();toast(touch&&innerHeight>innerWidth?'Dica: gire o celular para jogar na horizontal 📱':'Explore a ilha! A cabana do pescador fica perto — vá até a beira da água para pescar.',5)};
 </script></body></html>
